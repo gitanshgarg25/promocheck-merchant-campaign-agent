@@ -1,0 +1,196 @@
+{
+  "name": "PromoCheck - Process Pending Merchant Campaigns",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b1c2d3e4-0001-4000-8000-000000000001",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        220,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 15
+            }
+          ]
+        }
+      },
+      "id": "b1c2d3e4-0002-4000-8000-000000000002",
+      "name": "Schedule Trigger (Every 15m)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        220,
+        420
+      ],
+      "disabled": true,
+      "notes": "Enable this node if you want n8n to poll PromoCheck automatically every 15 minutes."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:8000/campaigns/process-pending",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "b1c2d3e4-0003-4000-8000-000000000003",
+      "name": "Trigger PromoCheck Pending QA",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        320
+      ],
+      "notes": "If running n8n inside Docker, change localhost to host.docker.internal (e.g., http://host.docker.internal:8000/campaigns/process-pending)."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-needs-review",
+              "leftValue": "={{ $json.needs_review_campaign_ids ? $json.needs_review_campaign_ids.length : 0 }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b1c2d3e4-0004-4000-8000-000000000004",
+      "name": "Any Campaigns Need Human Review?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        740,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "assign-summary",
+              "name": "ops_summary",
+              "value": "={{ 'PromoCheck drafted messages for ' + $json.needs_review_campaign_ids.length + ' campaign(s): ' + $json.needs_review_campaign_ids.join(', ') + '. Review and approve them in the Streamlit UI before sending.' }}",
+              "type": "string"
+            },
+            {
+              "id": "assign-review-url",
+              "name": "review_ui_url",
+              "value": "http://localhost:8501",
+              "type": "string"
+            },
+            {
+              "id": "assign-llm-mode",
+              "name": "llm_configured",
+              "value": "={{ $json.llm_configured }}",
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b1c2d3e4-0005-4000-8000-000000000005",
+      "name": "Format Human Review Queue Notice",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1020,
+        220
+      ],
+      "notes": "Outputs a review summary for the ops team. Never sends messages automatically to merchants."
+    },
+    {
+      "parameters": {},
+      "id": "b1c2d3e4-0006-4000-8000-000000000006",
+      "name": "No Pending Reviews",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1020,
+        420
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Trigger PromoCheck Pending QA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger (Every 15m)": {
+      "main": [
+        [
+          {
+            "node": "Trigger PromoCheck Pending QA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Trigger PromoCheck Pending QA": {
+      "main": [
+        [
+          {
+            "node": "Any Campaigns Need Human Review?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Any Campaigns Need Human Review?": {
+      "main": [
+        [
+          {
+            "node": "Format Human Review Queue Notice",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Pending Reviews",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

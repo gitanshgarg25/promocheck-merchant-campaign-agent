@@ -1,0 +1,53 @@
+{
+  "global_policy": {
+    "max_discount_percent": 30,
+    "min_discount_percent": 1,
+    "allowed_url_schemes": ["http", "https"],
+    "max_campaign_duration_days": 90,
+    "required_fields": [
+      "campaign_id",
+      "merchant_id",
+      "merchant_name",
+      "merchant_email",
+      "campaign_name",
+      "discount_percent",
+      "start_date",
+      "end_date",
+      "campaign_products",
+      "merchant_menu",
+      "campaign_url"
+    ]
+  },
+  "merchant_overrides": {
+    "M-101": {
+      "merchant_name": "Sunrise Bakery & Cafe",
+      "tier": "standard",
+      "max_discount_percent": 25,
+      "notes": "Bakery promos above 25% require merchant owner confirmation due to thin pastry margins."
+    },
+    "M-102": {
+      "merchant_name": "GreenBowl Kitchen",
+      "tier": "partner",
+      "max_discount_percent": 35,
+      "notes": "Partner tier allows up to 35% off seasonal bowls."
+    },
+    "M-103": {
+      "merchant_name": "Noodle Harbor",
+      "tier": "standard",
+      "max_discount_percent": 20,
+      "notes": "Strict 20% cap on combo meals."
+    },
+    "M-104": {
+      "merchant_name": "Roast & Press Coffee",
+      "tier": "standard",
+      "max_discount_percent": 25,
+      "notes": "Beverage campaigns capped at 25%."
+    },
+    "M-105": {
+      "merchant_name": "Taco Mesa Cantina",
+      "tier": "partner",
+      "max_discount_percent": 30,
+      "notes": "Partner tier allows up to 30% discount."
+    }
+  }
+}

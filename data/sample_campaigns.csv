@@ -1,0 +1,7 @@
+campaign_id,merchant_id,merchant_name,merchant_email,campaign_name,discount_percent,start_date,end_date,campaign_products,merchant_menu,campaign_url
+CMP-2001,M-101,Sunrise Bakery & Cafe,ops@sunrisebakery.example,Morning Croissant Deal,20,2026-05-01,2026-05-15,Butter Croissant;Cold Brew Coffee,Butter Croissant;Almond Croissant;Cold Brew Coffee;Sourdough Loaf,https://sunrisebakery.example/promos/morning-deal
+CMP-2002,M-102,GreenBowl Kitchen,campaigns@greenbowl.example,Spring Salad Week,30,2026-05-05,2026-05-20,Harvest Quinoa Bowl;Avocado Kale Salad,Harvest Quinoa Bowl;Avocado Kale Salad;Miso Tofu Bowl;Lemon Ginger Tea,https://greenbowl.example/spring-week
+CMP-2003,M-103,Noodle Harbor,hello@noodleharbor.example,Midnight Ramen Special,35,2026-05-10,2026-05-25,Spicy Miso Ramen;Pork Gyoza,Spicy Miso Ramen;Shoyu Ramen;Pork Gyoza;Edamame,https://noodleharbor.example/ramen-special
+CMP-2004,M-104,Roast & Press Coffee,team@roastandpress.example,Iced Matcha Launch,15,2026-05-01,2026-05-14,Iced Matcha Latte;Oat Flat White,Espresso Tonic;Oat Flat White;Cappuccino;Blueberry Muffin,https://roastandpress.example/matcha-launch
+CMP-2005,M-105,Taco Mesa Cantina,promos@tacomesa.example,Fiesta Taco Bundle,25,2026-05-20,2026-05-10,Street Taco Trio;Chips & Guac,Street Taco Trio;Burrito Bowl;Chips & Guac;Horchata,https://tacomesa.example/fiesta
+CMP-2006,M-101,Sunrise Bakery & Cafe,ops@sunrisebakery.example,,15,2026-06-01,2026-06-15,Sourdough Loaf,Butter Croissant;Almond Croissant;Cold Brew Coffee;Sourdough Loaf,sunrisebakery.example/missing-scheme
